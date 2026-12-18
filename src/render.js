@@ -28,6 +28,7 @@ export function renderCard() {
     ${also.map((p) => `<p ${rv()}>${md(p)}</p>`).join('')}
     <nav ${rv('links')} aria-label="Links">
       ${[
+        person.projects && `<a href="${esc(person.projects)}">projects</a>`,
         `<a href="mailto:${esc(person.email)}">email</a>`,
         `<a href="${esc(person.github)}" target="_blank" rel="noopener">github</a>`,
         `<a href="${esc(person.linkedin)}" target="_blank" rel="noopener">linkedin</a>`,

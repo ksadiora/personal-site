@@ -9,6 +9,8 @@ export const person = {
   email: 'karan@virginia.edu',
   github: 'https://github.com/ksadiora',
   linkedin: 'https://linkedin.com/in/ksadiora',
+  // Demos and code for everything built (projects/index.html). Opens in the same tab.
+  projects: '/projects/',
   // The resume link shows only when this is set. Use a public copy of the resume (no phone number or
   // street address), saved in public/ and committed, e.g. public/resume.pdf → '/resume.pdf'.
   resumePdf: null,

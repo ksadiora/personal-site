@@ -116,6 +116,12 @@ h1 {
 .card a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 /* "previously": each line drives one branch of the cell, and its marker carries that branch's color. */
+/* A hidden name: only a blurred bar, nothing to uncover in the source. */
+.redact {
+  display: inline-block; width: 4.2em; height: 0.62em; margin: 0 0.2em;
+  border-radius: 0.3em; background: currentColor; opacity: 0.55; filter: blur(4px);
+}
+
 .did { list-style: none; padding: 0; }
 .did li {
   position: relative; padding: 0.2em 0 0.2em 1.47em; margin: 0 0 0.4em;

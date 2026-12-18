@@ -1,12 +1,13 @@
 // The home page's text, as an HTML string. No DOM here, so it runs in two places:
 // at build time (vite.config.js bakes it into index.html, so crawlers and link previews see the text)
 // and in the browser (main.js renders it again, which keeps `npm run dev` current after edits).
-import { person, hello, currently, previously, also, inputs } from './content.js';
+import { person, hello, currently, before, previously, also, inputs } from './content.js';
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-// [text](url) becomes a link that opens in a new tab; everything else is escaped.
+// [text](url) becomes a link that opens in a new tab; ~~~ becomes a blurred bar with no text behind it.
 const md = (s) => esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, url) =>
-  `<a href="${url}" target="_blank" rel="noopener">${text}</a>`);
+  `<a href="${url}" target="_blank" rel="noopener">${text}</a>`)
+  .replace(/~~~/g, '<span class="redact" role="img" aria-label="(name hidden)"></span>');
 
 export function renderCard() {
   let d = 0;
@@ -16,7 +17,7 @@ export function renderCard() {
   <div class="card" id="card">
     <h1 ${rv()}>${esc(hello)}</h1>
     ${currently.map((p) => `<p ${rv()}>${md(p)}</p>`).join('')}
-    <p ${rv('sub')}>previously, i've:</p>
+    <p ${rv('sub')}>${esc(before)}</p>
     <ul class="did">
       ${previously.map((p, i) => `
         <li ${rv()} data-i="${i}">

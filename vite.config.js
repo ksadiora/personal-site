@@ -23,13 +23,13 @@ const prerender = () => ({
   },
 });
 
-// Two pages: the home page, and /urea-cycle/ (the paper and poster).
+// Three pages: the home page, /urea-cycle/ (the paper and poster) and /projects/ (demos and code).
 // tools/postbuild.mjs then adds meta tags to EyeSpeak and the hub snapshot, and writes sitemap.xml.
 export default defineConfig({
   plugins: [prerender()],
   build: {
     rollupOptions: {
-      input: { main: HOME, ureaCycle: page('urea-cycle/index.html') },
+      input: { main: HOME, ureaCycle: page('urea-cycle/index.html'), projects: page('projects/index.html') },
     },
   },
 });
